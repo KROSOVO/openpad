@@ -941,6 +941,23 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 #stage[data-theme="light"] .set-card{background:#fff;color:#111}
 #stage[data-theme="light"] .set-card .set-name{color:#111}
 </style>
+<style>
+/* V1.20.0 : l'appli ouverte s'affiche dans la barre */
+#dock#dock .appicon.small{overflow:hidden;border:0;padding:0}
+#dock#dock .appicon.small>svg{width:100%;height:100%;fill:revert-layer;filter:none}
+#dock .appicon.small.in{animation:dockin .45s cubic-bezier(.3,1.6,.4,1)}
+@keyframes dockin{from{transform:scale(.3);opacity:0}}
+#dock .appicon.active{overflow:visible!important}
+</style>
+<style>
+/* V2.6 : espacement, batterie en ligne, calendrier, batterie blanche */
+#homeStatus{gap:7px!important}
+#homeStatus #battery,#stage[data-theme="light"] #homeStatus #battery,#stage[data-theme="light"].app-open #homeStatus #battery{flex-direction:row;gap:5px;margin:0;color:#fff!important}
+#homeStatus #battery .bat-shell{width:21px;height:10px}
+#homeStatus #battery .bat-fill:not(.x){background:currentColor}
+#homeStatus #battery.charging .bat-fill{background:#34c759}
+#dock#dock .appicon.small>.art-calendar{position:absolute;left:0;top:0;width:76px;height:76px;transform-origin:0 0;transform:scale(.5789)}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1363,7 +1380,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 2.5</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.6</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
@@ -3394,9 +3411,36 @@ addEventListener('load',()=>{
  const draw=()=>{
   if(!navigator.onLine){n.textContent='Hors ligne';return}
   if(c&&(c.type==='wifi'||c.type==='ethernet')){n.innerHTML='<svg viewBox="0 0 20 16"><path d="M10 15.500 7 12a4.500 4.500 0 0 1 6 0zM4.700 9.400 2.900 7.300a11 11 0 0 1 14.200 0l-1.800 2.100a8 8 0 0 0-10.600 0zM1 5 0 3.800a15 15 0 0 1 20 0L19 5a13.500 13.500 0 0 0-18 0z"/></svg>';return}
-  const label=c&&c.type==='cellular'?({'4g':'4G','3g':'3G','2g':'2G','slow-2g':'2G'}[c.effectiveType]||''):'';
+  const label=c&&c.type==='cellular'?({'4g':'4G','3g':'3G','2g':'2G','slow-2g':'2G'}[c.effectiveType]||'4G'):'4G';
   n.innerHTML='<svg viewBox="0 0 20 16"><path d="M1 11h3v5H1zM6 8h3v8H6zM11 5h3v11h-3zM16 1h3v15h-3z"/></svg>'+label};
  addEventListener('online',draw);addEventListener('offline',draw);c&&c.addEventListener('change',draw);draw();
+});
+</script>
+<script>
+addEventListener('load',()=>{
+ const dock=document.querySelector('#dock'),slots=()=>[...dock.querySelectorAll('.appicon')];
+ const paint=(b,id)=>{const g=document.querySelector('#grid .appicon[data-app="'+id+'"]');if(!g)return false;
+  b.dataset.app=id;b.setAttribute('aria-label',g.getAttribute('aria-label'));b.title=g.getAttribute('aria-label');
+  b.innerHTML=g.innerHTML;b.style.background=getComputedStyle(g).background;return true};
+ slots().forEach(b=>paint(b,b.dataset.app));
+ const show=id=>{
+  let b=slots().find(x=>x.dataset.app===id);
+  if(!b){b=slots().pop();if(!paint(b,id))return;dock.prepend(b);b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}
+  slots().forEach(x=>x.classList.toggle('active',x===b));
+ };
+ const seen=new WeakMap();
+ document.querySelectorAll('.app').forEach(a=>new MutationObserver(()=>{
+  const o=a.classList.contains('open')&&!a.classList.contains('closing');
+  if(o&&!seen.get(a))show(a.dataset.app);seen.set(a,o)}).observe(a,{attributes:true,attributeFilter:['class']}));
+});
+</script>
+<script>
+/* date du jour sur les icônes Calendrier */
+addEventListener('load',()=>{
+ const maj=()=>{const d=new Date(),j=d.toLocaleDateString('fr-FR',{weekday:'short'});
+  document.querySelectorAll('.calic-d').forEach(e=>e.textContent=j[0].toUpperCase()+j.slice(1));
+  document.querySelectorAll('.calic-n').forEach(e=>e.textContent=d.getDate())};
+ maj();setInterval(maj,30000);
 });
 </script>
 </body>
