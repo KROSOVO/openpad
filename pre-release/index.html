@@ -917,6 +917,30 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .applabel{top:calc(100% + 6px)!important;font-size:11.500px!important;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.28)}
 
 </style>
+<style>
+/* V2.5 : sans anneau, thème clair, batterie et réseau dans la barre */
+.wallpaper::before{display:none}
+#stage.app-open #screen #homeStatus #battery{opacity:1}
+#stage[data-theme="light"] #dock .homebtn{background:none;border:2.5px solid #fff}
+#stage[data-theme="light"] #dots .dot{background:rgba(255,255,255,.55)}
+#stage[data-theme="light"] #dots .dot.active{background:#fff}
+#stage[data-theme="light"] #credit{color:#fff}
+#homeStatus #battery{position:static;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;margin-top:2px}
+.app .sb .bat,.app .sb .battery{display:none}
+.app .sb>*:not(.sb-time){visibility:hidden}
+#net{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:700}
+#net svg{width:15px;height:12px;fill:currentColor}
+#stage[data-theme="light"][data-wall="teal"]{--w-bg1:#21b58a;--w-bg2:#1496a8;--w-glow:#8ff0c0;--w-navy1:#0b6f92;--w-navy2:#0a4f78}
+#stage[data-theme="light"] #dock{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.65)}
+#stage[data-theme="light"] #homeStatus{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#stage[data-theme="light"] .applabel{background:rgba(40,60,70,.42);color:#fff;text-shadow:none}
+#stage[data-theme="light"] #app-settings,#stage[data-theme="light"] .app[data-app=settings]{background:#f2f2f7;color:#111}
+#stage[data-theme="light"] .cat-nav{background:#e4e4ea}
+#stage[data-theme="light"] .cat-nav button:not(.on),#stage[data-theme="light"] .cat-nav input{color:#111}
+#stage[data-theme="light"] .cat-nav input{background:#fff;border-color:#ccc}
+#stage[data-theme="light"] .set-card{background:#fff;color:#111}
+#stage[data-theme="light"] .set-card .set-name{color:#111}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1339,7 +1363,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 2.4</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.5</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
@@ -3360,6 +3384,19 @@ addEventListener('load',()=>{
  const q=document.createElement('input');q.placeholder='Rechercher';q.type='search';nav.prepend(q);
  const panes=[...document.querySelector('.cat-pane').children].filter(p=>p.children.length);
  q.oninput=()=>{const v=q.value.trim().toLowerCase();btns.forEach((b,i)=>b.style.display=!v||(b.textContent+(panes[i]?.textContent||'')).toLowerCase().includes(v)?'':'none')};
+});
+</script>
+<script>
+addEventListener('load',()=>{
+ const h=document.querySelector('#homeStatus'),old=h.querySelector('.hs-net'),bat=document.querySelector('#battery');
+ const n=document.createElement('div');n.id='net';old.replaceWith(n);if(bat)h.append(bat);
+ const c=navigator.connection;
+ const draw=()=>{
+  if(!navigator.onLine){n.textContent='Hors ligne';return}
+  if(c&&(c.type==='wifi'||c.type==='ethernet')){n.innerHTML='<svg viewBox="0 0 20 16"><path d="M10 15.500 7 12a4.500 4.500 0 0 1 6 0zM4.700 9.400 2.900 7.300a11 11 0 0 1 14.200 0l-1.800 2.100a8 8 0 0 0-10.600 0zM1 5 0 3.800a15 15 0 0 1 20 0L19 5a13.500 13.500 0 0 0-18 0z"/></svg>';return}
+  const label=c&&c.type==='cellular'?({'4g':'4G','3g':'3G','2g':'2G','slow-2g':'2G'}[c.effectiveType]||''):'';
+  n.innerHTML='<svg viewBox="0 0 20 16"><path d="M1 11h3v5H1zM6 8h3v8H6zM11 5h3v11h-3zM16 1h3v15h-3z"/></svg>'+label};
+ addEventListener('online',draw);addEventListener('offline',draw);c&&c.addEventListener('change',draw);draw();
 });
 </script>
 </body>
