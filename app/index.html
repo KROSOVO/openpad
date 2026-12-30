@@ -843,7 +843,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 ::-webkit-scrollbar-track{background:transparent}
 </style>
 <style>
-/* V2.0 : barre latérale permanente façon CarPlay */
+/* V1.12.0 : barre latérale permanente façon CarPlay */
 #dock{left:0;top:0;bottom:0;width:72px;z-index:200;border-radius:0;border-width:0 1px 0 0;background:#000}
 #stage[data-theme="light"] #dock,#stage.reduce-transparency #dock,#stage[data-theme="light"].reduce-transparency #dock{background:#e9edf3}
 #homeStatus{z-index:201}
@@ -856,7 +856,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .app .app-home-btn,#app-maps .app-home-btn{display:none!important}
 </style>
 <style>
-/* V2.1 : verre liquide, fond, animations, réglages par catégories */
+/* V1.13.0 : verre liquide, fond, animations, réglages par catégories */
 .wallpaper svg{display:none}
 .wallpaper{background:linear-gradient(160deg,var(--w-bg3),var(--w-navy1) 55%,var(--w-navy2))}
 .wallpaper::before,.wallpaper::after{content:"";position:absolute;inset:-35%;filter:blur(22px);animation:flow 22s ease-in-out infinite alternate}
@@ -892,7 +892,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 @keyframes slide{from{opacity:0;transform:translateX(26px)}}
 </style>
 <style>
-/* V2.2 : heure centrée dans la barre, réglages style Apple */
+/* V1.14.0 : heure centrée dans la barre, réglages style Apple */
 #homeStatus{left:5px;width:64px;top:16px;align-items:center}
 #homeStatus .hs-time{font-size:17px!important;font-weight:700;letter-spacing:-.3px;line-height:1.1;font-variant-numeric:tabular-nums}
 #homeStatus .hs-net{justify-content:center;font-size:10px}
@@ -906,7 +906,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .cat-nav .gap{margin-top:11px}
 </style>
 <style>
-/* V2.3 : écran d'accueil au plus près des photos */
+/* V1.15.0 : écran d'accueil au plus près des photos */
 .wallpaper{background:radial-gradient(circle at 92% 108%,var(--w-bg1) 0 27%,var(--w-navy1) 46%,transparent 46.3%),radial-gradient(circle at 22% -30%,var(--w-navy2) 0 44%,var(--w-navy1) 57%,transparent 57.3%),linear-gradient(115deg,var(--w-glow),var(--w-bg1) 30%,var(--w-bg2) 70%,var(--w-navy1))}
 .wallpaper::before{inset:-20%;filter:blur(3px);background:radial-gradient(closest-side,transparent 68%,var(--w-glow) 71%,transparent 73%);opacity:.45}
 .wallpaper::after{opacity:.25}
@@ -918,7 +918,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 
 </style>
 <style>
-/* V2.5 : sans anneau, thème clair, batterie et réseau dans la barre */
+/* V1.17.0 : sans anneau, thème clair, batterie et réseau dans la barre */
 .wallpaper::before{display:none}
 #stage.app-open #screen #homeStatus #battery{opacity:1}
 #stage[data-theme="light"] #dock .homebtn{background:none;border:2.5px solid #fff}
@@ -950,7 +950,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 #dock .appicon.active{overflow:visible!important}
 </style>
 <style>
-/* V2.6 : espacement, batterie en ligne, calendrier, batterie blanche */
+/* V1.21.0 : espacement, batterie en ligne, calendrier, batterie blanche */
 #homeStatus{gap:7px!important}
 #homeStatus #battery,#stage[data-theme="light"] #homeStatus #battery,#stage[data-theme="light"].app-open #homeStatus #battery{flex-direction:row;gap:5px;margin:0;color:#fff!important}
 #homeStatus #battery .bat-shell{width:21px;height:10px}
@@ -969,7 +969,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .wp-btn.del{background:rgba(120,120,128,.35)}
 </style>
 <style>
-/* V2.7 : bloc d'état harmonisé */
+/* V1.23.0 : bloc d'état harmonisé */
 #homeStatus{top:15px!important;gap:6px!important;align-items:center}
 #homeStatus .hs-time{font-size:16px!important;font-weight:700;line-height:16px;letter-spacing:-.2px}
 #homeStatus #net{height:11px;gap:3px;font-size:11px;font-weight:700;line-height:11px}
@@ -1400,7 +1400,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 2.7</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 1.11.2</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
@@ -3387,7 +3387,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 }
 </script>
 <script>
-/* V2.1 : exécuté après la construction de l'interface */
+/* V1.13.0 : exécuté après la construction de l'interface */
 addEventListener('load',()=>{
  const G={phone:'<svg viewBox="0 0 24 24"><path d="M6.600 2.500 10 3l1.500 5-2.500 2c1.200 2.500 2.500 3.800 5 5l2-2.500 5 1.500.5 3.400c0 1.500-1.700 3.600-3.500 3.600C9.500 21 3 14.500 3 6c0-1.800 2.100-3.500 3.600-3.500z"/></svg>',maps:'<svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.8 10.6c-.9.4-.8 1.6.1 1.9l6 1.6 1.6 6c.3.9 1.500 1 1.900.1z"/></svg>',
  music:'<svg viewBox="0 0 24 24"><path d="M9 4.500 19 2.500v13.7a3 3 0 1 1-2-2.800V7l-6 1.200v10.3a3 3 0 1 1-2-2.800z"/></svg>',
