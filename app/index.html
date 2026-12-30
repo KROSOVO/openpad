@@ -842,6 +842,19 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .app-light ::-webkit-scrollbar-thumb,.app-cream ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16)}
 ::-webkit-scrollbar-track{background:transparent}
 </style>
+<style>
+/* V2.0 : barre latérale permanente façon CarPlay */
+#dock{left:0;top:0;bottom:0;width:72px;z-index:200;border-radius:0;border-width:0 1px 0 0;background:#000}
+#stage[data-theme="light"] #dock,#stage.reduce-transparency #dock,#stage[data-theme="light"].reduce-transparency #dock{background:#e9edf3}
+#homeStatus{z-index:201}
+#stage[data-theme="light"] #homeStatus{color:#111;text-shadow:none}
+#appLayer{left:72px;overflow:hidden}
+#stage.app-open #screen{transform:none;opacity:1;filter:none}
+#stage.app-open #grid,#stage.app-open #dots,#stage.app-open #credit,#stage.app-open #battery{opacity:0}
+#screen{z-index:auto}
+.app .sb-time{visibility:hidden}
+.app .app-home-btn,#app-maps .app-home-btn{display:none!important}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1264,7 +1277,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 1.11.2</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.0</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
