@@ -855,6 +855,42 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .app .sb-time{visibility:hidden}
 .app .app-home-btn,#app-maps .app-home-btn{display:none!important}
 </style>
+<style>
+/* V2.1 : verre liquide, fond, animations, réglages par catégories */
+.wallpaper svg{display:none}
+.wallpaper{background:linear-gradient(160deg,var(--w-bg3),var(--w-navy1) 55%,var(--w-navy2))}
+.wallpaper::before,.wallpaper::after{content:"";position:absolute;inset:-35%;filter:blur(22px);animation:flow 22s ease-in-out infinite alternate}
+.wallpaper::before{background:conic-gradient(from 210deg at 62% 58%,transparent 0 12%,var(--w-bg1) 22%,var(--w-glow) 27%,var(--w-bg2) 36%,transparent 52% 68%,var(--w-bg2) 80%,transparent 92%)}
+.wallpaper::after{background:radial-gradient(40% 30% at 30% 72%,var(--w-bg1),transparent 70%),radial-gradient(30% 26% at 76% 30%,var(--w-glow),transparent 70%);opacity:.6;animation-duration:31s;animation-direction:alternate-reverse}
+@keyframes flow{to{transform:translate(7%,-5%) rotate(14deg) scale(1.08)}}
+#dock,#stage[data-theme="light"] #dock,#stage.reduce-transparency #dock{left:5px;top:5px;bottom:5px;width:64px;border-radius:24px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 40%,rgba(255,255,255,.11));backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),inset -1px -1px 1px rgba(255,255,255,.14),0 10px 28px rgba(0,0,0,.4)}
+#stage.reduce-transparency #dock{background:#1b2130;backdrop-filter:none;-webkit-backdrop-filter:none}
+#stage[data-theme="light"] #dock{background:rgba(255,255,255,.55)}
+#dock .appicon.small{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 5px 12px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+#dock [data-app=maps]{background:linear-gradient(160deg,#7fd8ffcc,#0a6cffcc)}
+#dock [data-app=music]{background:linear-gradient(160deg,#ff8aa0cc,#f0103fcc)}
+#dock [data-app=settings]{background:linear-gradient(160deg,#c5ccd8aa,#4b5364cc)}
+#dock .appicon svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+#dock .appicon.active::after{content:"";position:absolute;left:-7px;top:14px;width:3px;height:14px;border-radius:3px;background:#fff}
+#dock .appicon:active,#grid .appicon:active{transform:scale(.84)}
+#grid .appicon{transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+#stage:not(.app-open) #grid .appwrap{animation:pop .5s cubic-bezier(.2,1.3,.3,1) both}
+#grid .appwrap:nth-child(2n){animation-delay:.04s!important}#grid .appwrap:nth-child(3n){animation-delay:.08s!important}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+#grid,#dots,#credit{transition:opacity .3s,transform .4s}
+#stage.app-open #grid{transform:scale(1.08)}
+.app.open{animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1.15,.32,1)}
+/* réglages */
+#app-settings .set-body,.set-body{gap:10px;padding-left:10px}
+.cat-nav{flex:0 0 172px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.cat-nav button{display:flex;align-items:center;gap:9px;border:0;background:none;color:inherit;font:600 13px inherit;font-family:inherit;padding:7px 9px;border-radius:12px;text-align:left;cursor:pointer;transition:background .2s,transform .2s}
+.cat-nav button i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;background:var(--c);box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
+.cat-nav button.on{background:rgba(10,132,255,.9);color:#fff}
+.cat-nav button:active{transform:scale(.95)}
+.cat-pane{flex:1;min-width:0;overflow:auto;padding-bottom:24px}
+.cat-pane>div{display:none}.cat-pane>div.on{display:block;animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(26px)}}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1277,7 +1313,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 2.0</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.1</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
@@ -3262,6 +3298,27 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
+</script>
+<script>
+/* V2.1 : exécuté après la construction de l'interface */
+addEventListener('load',()=>{
+ const G={maps:'<svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.8 10.6c-.9.4-.8 1.6.1 1.9l6 1.6 1.6 6c.3.9 1.500 1 1.900.1z"/></svg>',
+ music:'<svg viewBox="0 0 24 24"><path d="M9 4.500 19 2.500v13.7a3 3 0 1 1-2-2.800V7l-6 1.200v10.3a3 3 0 1 1-2-2.800z"/></svg>',
+ settings:'<svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.7 1.700.7 2.3-1.600 2.400 2.400-1.600 2.3.7 1.700 2.7.5v3.400l-2.7.5-.7 1.700 1.600 2.3-2.400 2.400-2.3-1.600-1.700.7-.5 2.7h-3.400l-.5-2.700-1.700-.7-2.3 1.600-2.400-2.400 1.600-2.3-.7-1.700-2.700-.5v-3.4l2.700-.5.7-1.7-1.6-2.3 2.4-2.4 2.3 1.600 1.700-.7zM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/></svg>'};
+ document.querySelectorAll('#dock .appicon').forEach(b=>b.innerHTML=G[b.dataset.app]||b.innerHTML);
+ document.addEventListener('click',e=>{const b=e.target.closest('.appicon,#homeBtn');if(!b)return;
+  document.querySelectorAll('#dock .appicon').forEach(d=>d.classList.toggle('active',d.dataset.app===b.dataset.app));},true);
+ const body=document.querySelector('.set-body');if(!body)return;
+ const C=[['Apparence','🎨','#7d5cff',/appar|effet/i],['Son','🔊','#ff375f',/volume|son/i],['Carte','🗺️','#30b158',/carte/i],['Compteur','⏱️','#ff9f0a',/compteur/i],['Véhicule','⚙️','#64748b',/vesc|moteur|batterie/i],['Général','ℹ️','#0a84ff',/./]];
+ const groups=[...body.querySelectorAll('.set-group')],cols=[...body.children];
+ const nav=document.createElement('nav'),pane=document.createElement('div');nav.className='cat-nav';pane.className='cat-pane';
+ const P=C.map(()=>document.createElement('div'));
+ groups.forEach(g=>{const t=g.querySelector('.set-label')?.textContent||'';P[C.findIndex(c=>c[3].test(t))].append(g)});
+ C.forEach((c,i)=>{if(!P[i].children.length)return;const b=document.createElement('button');b.style.setProperty('--c',c[2]);b.innerHTML='<i>'+c[1]+'</i>'+c[0];
+  b.onclick=()=>{[...nav.children].forEach(x=>x.classList.toggle('on',x===b));P.forEach(p=>p.classList.toggle('on',p===P[i]));pane.scrollTop=0};nav.append(b);pane.append(P[i])});
+ cols.forEach(x=>{if(x.children.length)pane.lastElementChild.append(x);else x.remove()});
+ body.append(nav,pane);nav.firstChild?.click();
+});
 </script>
 </body>
 </html>
