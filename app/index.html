@@ -1021,6 +1021,25 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .play b{font-size:14px}.play small{opacity:.65}.play div{margin-top:10px}.play .wg-b,.play div button{font-size:22px;padding:4px 14px}
 #stage #dots{z-index:6;bottom:5px}
 </style>
+<style>
+/* V1.25.0 : glissement, applis resserrées, échelle accueil / barre */
+#stage{--zh:1;--zb:1}
+#screen,#screen *{touch-action:none}
+#screen{user-select:none;-webkit-user-select:none}
+#screen img,#screen svg{-webkit-user-drag:none}
+#stage #grid,#stage.wide #grid{left:calc(12px + 50px*var(--zb));right:8px;width:auto!important;transform:none;grid-template-columns:repeat(5,minmax(0,calc(108px*var(--zh))))!important;grid-template-rows:repeat(2,calc(112px*var(--zh)))!important;justify-content:center;align-content:center}
+#stage #grid .appwrap{transform:scale(var(--zh))}
+#stage #screen #dock#dock{transform-origin:0 0;transform:scale(var(--zb));bottom:auto;height:calc((100% - 8px)/var(--zb))}
+#stage #homeStatus{transform-origin:0 -7px;transform:scale(var(--zb))}
+#stage #ctl{transform-origin:-7px -72px;transform:scale(var(--zb))}
+#stage #appLayer{left:calc(8px + 50px*var(--zb))}
+#stage #widgets{left:calc(10px + 50px*var(--zb))}
+</style>
+<style>
+/* V1.26.0 : grille aux proportions CarPlay */
+#stage #grid,#stage.wide #grid{top:0;grid-template-columns:repeat(5,minmax(0,150px))!important;grid-template-rows:repeat(2,calc(123px*max(1,var(--zh))))!important;align-content:start}
+#stage #grid .appwrap{transform:scale(calc(var(--zh)*1.07))}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1443,7 +1462,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 2.8</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.9</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
@@ -3558,8 +3577,20 @@ addEventListener('load',()=>{
  const page=d=>{stage.classList.toggle('dash',d);[...dots.children].forEach((x,i)=>x.classList.toggle('active',i===(d?0:1)));if(d)setTimeout(initMap,60)};
  [...dots.children].forEach((x,i)=>x.onclick=()=>page(i===0));
  home.addEventListener('click',()=>{if(!stage.classList.contains('app-open'))page(!stage.classList.contains('dash'))},true);
- let x0=null;screen.addEventListener('pointerdown',e=>x0=e.target.closest('#wmap,#dock')?null:e.clientX);
- screen.addEventListener('pointerup',e=>{if(x0!==null&&!stage.classList.contains('app-open')){const d=e.clientX-x0;if(Math.abs(d)>70)page(d>0)}x0=null});
+ /* glissement accueil <-> widgets : la page suit le doigt */
+ let g=null,noClick=false;
+ const cur=()=>stage.classList.contains('dash')?w:$1('#grid');
+ screen.addEventListener('pointerdown',e=>{noClick=false;
+  g=(!e.isPrimary||stage.classList.contains('app-open')||e.target.closest('#wmap,#dock,#ctl'))?null:{x:e.clientX,y:e.clientY,drag:false,el:cur(),k:stage.getBoundingClientRect().width/stage.offsetWidth||1}});
+ addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.drag&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))g.drag=true;
+  if(g.drag)g.el.style.translate=(dx/g.k)+'px 0'});
+ const end=e=>{if(!g)return;const {el,drag,x}=g,d=e.clientX-x;g=null;if(!drag)return;noClick=true;
+  const from=el.style.translate;el.style.translate='';
+  if(e.type==='pointerup'&&Math.abs(d)>45){page(!stage.classList.contains('dash'));cur().animate([{translate:(d>0?-160:160)+'px 0',opacity:.2},{translate:'0 0',opacity:1}],{duration:240,easing:'ease-out'})}
+  else el.animate([{translate:from},{translate:'0 0'}],{duration:180,easing:'ease-out'})};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ screen.addEventListener('click',e=>{if(noClick){noClick=false;e.stopPropagation();e.preventDefault()}},true);
  while(home.children.length<6)home.append(document.createElement('span'));
  [...home.children].slice(6).forEach(x=>x.remove());
  /* contrôleur : même connexion que le Compteur */
@@ -3575,6 +3606,22 @@ addEventListener('load',()=>{
   ctl.setAttribute('aria-label','Contrôleur : '+t);desc.textContent=t;btn.textContent=on?'Déconnecter':'Connecter';
   const tr=Player.track;$1('#wt').textContent=Player.playing&&tr?tr.title:'À l’arrêt';$1('#wa').textContent=Player.playing&&tr?tr.artist:'';$1('#wp').textContent=Player.playing?'⏸':'▶'};
  maj();setInterval(maj,700);
+});
+</script>
+<script>
+addEventListener('load',()=>{
+ const stage=document.getElementById('stage'),pane=document.querySelector('.cat-pane>div');if(!pane)return;
+ const card=document.createElement('div');card.className='set-group';
+ card.innerHTML='<div class="set-label">Mise à l’échelle</div><div class="set-card"></div>';
+ [['Menu accueil','zhome','--zh',70,140],['Barre latérale','zbar','--zb',80,125]].forEach(([nom,cle,v,min,max])=>{
+  const row=document.createElement('div');row.className='set-row';
+  row.innerHTML='<div class="set-name">'+nom+'</div><input type="range" min="'+min+'" max="'+max+'" step="5" aria-label="Échelle : '+nom+'" style="margin:0 10px"><span class="vol-val"></span>';
+  const r=row.querySelector('input'),out=row.querySelector('span');
+  const set=n=>{n=Math.min(max,Math.max(min,+n||100));r.value=n;out.textContent=n+' %';stage.style.setProperty(v,n/100)};
+  let n=100;try{n=localStorage.getItem('openpad.v1.'+cle)||100}catch(e){}
+  set(n);r.oninput=()=>{set(r.value);try{localStorage.setItem('openpad.v1.'+cle,r.value)}catch(e){}};
+  card.lastChild.append(row)});
+ pane.prepend(card);
 });
 </script>
 </body>
