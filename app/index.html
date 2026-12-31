@@ -978,6 +978,49 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .ib{width:26px;height:13px;line-height:13px;font-size:10.5px;border-radius:4px;margin:0 0 0 2px}
 .ib::after{top:4px;right:-2.5px;width:1.5px;height:5px}
 </style>
+<style>
+/* V1.24.0 : barre fine, accueil 5 colonnes, page widgets, état contrôleur */
+#stage #screen #dock#dock{left:4px;top:4px;bottom:4px;width:50px;border-radius:18px;padding:0;display:flex;flex-direction:column;align-items:center}
+#stage #screen #dock#dock{background:rgba(8,14,30,.6)}
+#stage[data-theme="light"] #screen #dock#dock{background:rgba(255,255,255,.3)}
+#dock#dock .appicon.small{width:32px;height:32px;border-radius:8px;margin:0 0 6px;flex:0 0 auto}
+#dock#dock .appicon.small:first-child{margin-top:122px}
+#dock#dock .appicon.small>.art-calendar{width:62px;height:62px;transform:scale(.516)}
+#dock .appicon.active::after{left:-7px!important;top:10px!important;height:12px!important}
+#stage #dock#dock .homebtn{position:absolute;left:13px;bottom:11px;width:22px;height:22px;padding:0;display:block;border:2px solid #fff;border-radius:6px;background:none}
+#stage #dock#dock .homebtn span{display:none}
+#stage.app-open #dock#dock .homebtn,#stage.dash #dock#dock .homebtn{display:grid;grid-template-columns:repeat(3,6px);gap:3px;place-content:center;left:11px;width:26px;border:0}
+#stage.app-open #dock#dock .homebtn span,#stage.dash #dock#dock .homebtn span{display:block;width:6px;height:6px;border-radius:1.5px;background:#fff}
+#homeStatus{left:4px!important;width:50px!important;top:11px!important;gap:5px!important}
+#homeStatus .hs-time{font-size:14px!important;line-height:14px}
+#homeStatus #net{font-size:10px;gap:2px}#homeStatus #net svg{width:12px;height:10px}
+.ib{width:23px;height:12px;line-height:12px;font-size:9.5px}.ib::after{top:3.5px}
+#ctl{position:absolute;z-index:202;left:11px;top:76px;width:36px;height:19px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer}
+#ctl svg{width:9px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+#ctl i{width:7px;height:7px;border-radius:50%;background:#ff453a}
+#ctl.on i{background:#30d158}#ctl.wait i{background:#ff9f0a;animation:blink .8s infinite alternate}
+@keyframes blink{to{opacity:.2}}
+#appLayer{left:58px}
+#stage #grid{position:absolute;left:62px;right:8px;top:30px;bottom:34px;width:calc(100% - 70px)!important;max-width:none!important;height:auto;transform:none;grid-auto-flow:row;justify-content:stretch;align-content:stretch;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)!important;grid-template-rows:1fr 1fr!important;place-items:center;gap:0}
+#grid .appwrap,#grid .appicon{width:62px;height:62px}
+#grid .appicon{position:relative;border-radius:15px}
+#grid .appicon>.art-calendar{position:absolute;left:0;top:0;width:76px;height:76px;transform-origin:0 0;transform:scale(.816)}
+#stage[data-wall="teal"] .wallpaper:not(.photo){background:radial-gradient(circle at 97% 112%,#3b63c4 0 24%,#132a7a 46%,transparent 46.3%),radial-gradient(circle at 46% -36%,#1aa39a 0 30%,#0b3f52 52%,transparent 52.3%),linear-gradient(120deg,#020611,#071440 60%,#0a1d6e)}
+#stage[data-theme="light"][data-wall="teal"] .wallpaper:not(.photo){background:radial-gradient(circle at 97% 112%,#8fc0ff 0 24%,#4f86e8 46%,transparent 46.3%),radial-gradient(circle at 46% -36%,#8ff0d8 0 30%,#35b8b0 52%,transparent 52.3%),linear-gradient(120deg,#1c6f96,#2a8fc0)}
+#stage[data-wall="teal"] .wallpaper::after{display:none}
+#widgets{position:absolute;z-index:5;left:60px;top:5px;right:5px;bottom:18px;display:none;grid-template-columns:1.9fr 1fr;grid-template-rows:118px 1fr;gap:6px;color:#fff}
+#stage.dash #widgets{display:grid;animation:pop .35s both}#stage.dash #grid{visibility:hidden}
+#stage.app-open #widgets{opacity:0;pointer-events:none}
+.wg{position:relative;overflow:hidden;border-radius:18px;background:rgba(10,22,60,.72);border:1px solid rgba(255,255,255,.1)}
+.wg button{border:0;background:none;color:#fff;font:600 11px inherit;font-family:inherit;cursor:pointer}
+#wmap{grid-row:span 2;background:#dfe5dc}#wmap>div{position:absolute;inset:0}
+#wmap>button{position:absolute;z-index:999;right:8px;top:8px;padding:6px 10px;border-radius:12px;background:rgba(10,20,40,.8)}
+.places{display:flex;align-items:center;justify-content:space-around;height:100%}
+.places i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;font-style:normal;font-size:17px;background:var(--c)}
+.play{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:8px}
+.play b{font-size:14px}.play small{opacity:.65}.play div{margin-top:10px}.play .wg-b,.play div button{font-size:22px;padding:4px 14px}
+#stage #dots{z-index:6;bottom:5px}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1400,7 +1443,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 1.11.2</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.8</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
@@ -1483,7 +1526,7 @@ function renderHome(){
   $('#grid').innerHTML = GRID.map(id =>
     `<div class="appwrap"><button class="appicon" data-app="${id}" aria-label="${LABEL[id]}">${ICONS[id]}<span class="gloss"></span></button><span class="applabel">${LABEL[id]}</span></div>`
   ).join('');
-  $('#dock').innerHTML = ['maps','music','phone'].map(id =>
+  $('#dock').innerHTML = ['maps','music','phone','speedo'].map(id =>
     `<button class="appicon small" data-app="${id}" aria-label="${LABEL[id]}">${ICONS[id]}<span class="gloss"></span></button>`
   ).join('') + `<div class="dock-spacer"></div><button class="homebtn" id="homeBtn" aria-label="Accueil" title="Revenir à l'accueil"><span></span><span></span><span></span><span></span></button>`;
 
@@ -3490,6 +3533,48 @@ addEventListener('load',()=>{
    const u=c.toDataURL('image/jpeg',.85);apply(u);URL.revokeObjectURL(src);input.value='';
    try{localStorage.setItem(KEY,u);desc.textContent='Photo enregistrée'}catch(e){desc.textContent='Photo appliquée, mais non enregistrée'}};
   img.onerror=()=>{desc.textContent='Image illisible'};img.src=src};
+});
+</script>
+<script>
+addEventListener('load',()=>{
+ const $1=q=>document.querySelector(q),stage=$1('#stage'),screen=$1('#screen'),home=$1('#homeBtn');
+ /* page widgets */
+ const w=document.createElement('div');w.id='widgets';
+ w.innerHTML='<div class="wg" id="wmap"><div></div><button>Ouvrir Plans</button></div><div class="wg places"><button data-p="home"><i style="--c:#12b5cb">⌂</i>Domicile</button><button data-p="maps"><i style="--c:#ff375f">📍</i>Plans</button><button data-p="speedo"><i style="--c:#ff9f0a">◔</i>Compteur</button></div><div class="wg play"><b id="wt">À l’arrêt</b><small id="wa"></small><div><button data-m="prev">⏮</button><button data-m="toggle" id="wp">▶</button><button data-m="next">⏭</button></div></div>';
+ screen.append(w);
+ const open=id=>$1('.appicon[data-app="'+id+'"]').click();
+ let map,dot,pos;
+ const initMap=()=>{if(map){map.invalidateSize();return}const el=$1('#wmap>div');if(!window.L){el.textContent='Carte indisponible';el.style.color='#333';el.style.padding='14px';return}
+  map=L.map(el,{zoomControl:false,attributionControl:true}).setView([48.58,-1.09],14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+  navigator.geolocation&&navigator.geolocation.watchPosition(p=>{pos=[p.coords.latitude,p.coords.longitude];if(!dot){dot=L.circleMarker(pos,{radius:8,color:'#fff',weight:3,fillColor:'#0a84ff',fillOpacity:1}).addTo(map);map.setView(pos,16)}else dot.setLatLng(pos)},()=>{},{enableHighAccuracy:true})};
+ $1('#wmap>button').onclick=()=>open('maps');
+ w.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p!=='home')return open(p);
+  let h;try{h=JSON.parse(localStorage.getItem('openpad-home'))}catch(e){}
+  if(h&&map)map.setView(h,16);else if(pos){try{localStorage.setItem('openpad-home',JSON.stringify(pos));b.lastChild.textContent='Enregistré'}catch(e){}}else b.lastChild.textContent='Pas de GPS'});
+ w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>Player[b.dataset.m]());
+ /* pagination */
+ const dots=$1('#dots');dots.innerHTML='<span class="dot"></span><span class="dot active"></span>';
+ const page=d=>{stage.classList.toggle('dash',d);[...dots.children].forEach((x,i)=>x.classList.toggle('active',i===(d?0:1)));if(d)setTimeout(initMap,60)};
+ [...dots.children].forEach((x,i)=>x.onclick=()=>page(i===0));
+ home.addEventListener('click',()=>{if(!stage.classList.contains('app-open'))page(!stage.classList.contains('dash'))},true);
+ let x0=null;screen.addEventListener('pointerdown',e=>x0=e.target.closest('#wmap,#dock')?null:e.clientX);
+ screen.addEventListener('pointerup',e=>{if(x0!==null&&!stage.classList.contains('app-open')){const d=e.clientX-x0;if(Math.abs(d)>70)page(d>0)}x0=null});
+ while(home.children.length<6)home.append(document.createElement('span'));
+ [...home.children].slice(6).forEach(x=>x.remove());
+ /* contrôleur : même connexion que le Compteur */
+ const ctl=document.createElement('button');ctl.id='ctl';ctl.innerHTML='<svg viewBox="0 0 12 18"><path d="M2 5l8 8-4 4V1l4 4-8 8"/></svg><i></i>';screen.append(ctl);
+ const card=document.createElement('div');card.className='set-group';
+ card.innerHTML='<div class="set-label">Contrôleur VESC</div><div class="set-card"><div class="set-row"><div><div class="set-name">Bluetooth</div><div class="set-desc"></div></div><button class="wp-btn">Connecter</button></div></div>';
+ const veh=[...document.querySelectorAll('.cat-pane>div')].find(p=>/vesc|moteur/i.test(p.textContent));veh&&veh.prepend(card);
+ const btn=card.querySelector('button'),desc=card.querySelector('.set-desc');
+ btn.onclick=()=>VESC.connect();
+ ctl.onclick=()=>{open('settings');const b=[...document.querySelectorAll('.cat-nav button')].find(b=>/Véhicule/.test(b.textContent));b&&b.click()};
+ const maj=()=>{const on=VESC.live,wait=VESC.connecting&&!on;ctl.className=on?'on':wait?'wait':'';
+  const t=on?'Connecté'+(VESC.device&&VESC.device.name?' : '+VESC.device.name:''):wait?'Connexion…':'Non connecté';
+  ctl.setAttribute('aria-label','Contrôleur : '+t);desc.textContent=t;btn.textContent=on?'Déconnecter':'Connecter';
+  const tr=Player.track;$1('#wt').textContent=Player.playing&&tr?tr.title:'À l’arrêt';$1('#wa').textContent=Player.playing&&tr?tr.artist:'';$1('#wp').textContent=Player.playing?'⏸':'▶'};
+ maj();setInterval(maj,700);
 });
 </script>
 </body>
