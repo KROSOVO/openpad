@@ -1044,6 +1044,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 /* V1.27.0 : deux rangées centrées */
 #stage #grid,#stage.wide #grid{top:0;bottom:12px;align-content:center}
 </style>
+<style>
+/* V1.28.0 : espacement uniforme */
+#stage #grid,#stage.wide #grid{top:0;bottom:14px;grid-template-columns:repeat(5,calc(66px*var(--zh)))!important;grid-template-rows:repeat(2,calc(88px*var(--zh)))!important;justify-content:space-evenly;align-content:space-evenly;justify-items:center;align-items:start}
+#stage #grid .appwrap{margin-top:calc(31px*(var(--zh)*1.07 - 1))}
+</style>
 </head>
 <body>
 <div id="viewport">
@@ -1466,7 +1471,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
             <div class="set-group">
               <div class="set-label">À propos</div>
               <div class="set-card">
-                <div class="set-row"><div><div class="set-name">OpenPad OS 2.10</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
+                <div class="set-row"><div><div class="set-name">OpenPad OS 2.11</div><div class="set-desc">HTML · CSS · JS · Leaflet · VESC · OpenStreetMap</div></div></div>
                 <div class="set-row set-row-btn" id="installRow" hidden><div><div class="set-name">Installer l'application</div><div class="set-desc">Ajouter OpenPad à l'écran d'accueil</div></div></div>
                 <div class="set-row"><div><div class="set-name">made by KROSOVO</div><div class="set-desc">Design &amp; développement</div></div></div>
               </div>
