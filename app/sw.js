@@ -1,4 +1,4 @@
-const CACHE = 'openpad-v2.9';
+const CACHE = 'openpad-v2.10';
 const CORE = [
   './',
   './index.html',
