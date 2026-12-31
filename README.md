@@ -26,9 +26,9 @@ Sur iPhone / iPad, ouvrez l'application dans Safari puis **Partager** → **Sur 
 
 ## 🕹️ Dernière version web
 
-**Version actuelle :** V2.8
+**Version actuelle :** V2.11
 
-➡️ [**Accéder à la dernière version d'OpenPad**](https://KROSOVO.github.io/openpad/Pre-Releases/V2.8.html)
+➡️ [**Accéder à la dernière version d'OpenPad**](https://KROSOVO.github.io/openpad/Pre-Releases/V2.11.html)
 
 Les versions antérieures sont conservées dans le dossier [`Pre-Releases/`](Pre-Releases/).
 
@@ -43,6 +43,9 @@ Les versions antérieures sont conservées dans le dossier [`Pre-Releases/`](Pre
 - **V2.6** — Espacement, batterie en ligne, calendrier et batterie blanche
 - **V2.7** — Bloc d'état harmonisé, photo de fond et batterie façon iPhone
 - **V2.8** — Barre latérale fine, accueil en 5 colonnes, page widgets et état du contrôleur
+- **V2.9** — Grille aux proportions CarPlay (glissement, applis resserrées, échelle accueil / barre)
+- **V2.10** — Deux rangées centrées
+- **V2.11** — Espacement uniforme
 
 
 ## 🧭 Version de base (sans CarPlay) : VESC Dash
